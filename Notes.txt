@@ -1,0 +1,89 @@
+Could you make a FastAPI app with the following:
+
+X - Database structure : SQLite
+	--> Organisations, which have vehicles and drivers. 
+	--> Only 1 driver/vehicle can be assigned to each other at 1 point in time.
+	--> An organisation can have sub-organisations, which can have drivers and vehicles again.
+
+X - Use SQLModel or SQLAlchemy to create the models [ but don’t use the ORM. ]
+X - APIs to list the vehicles, drivers with all their details based on an organisation (and its children).
+- CRUD APIs for the vehicle, driver and their assignments.
+
+- Structure the code in such a way it could be easily extended with more entities or APIs
+- Try to make sure it also works if there would be 2000 vehicles and drivers and having assignments.
+ 
+Feel free to add things. The idea is that you can show me your experience and the assignment is very related to Flottando, so it is indirectly already an introduction to Flottando.
+ 
+
+Documents 
+|_ id (int)
+|_ title (varchar)
+|_ documentPath (document path)
+
+
+Oraganisation
+|_ id (int)
+|_ name (varchar)
+|_ representativeName (varchar)
+|_ phone (varchar)
+|_ email (varchar)
+|_ address (varchar)
+|_ vehicles_ids (list of vehicles ids) (list of int)
+|_ drivers_ids (list of drivers ids) (list of int)
+|_ suborganisations_ids (list of organisation ids) (list of int)
+
+Vehicles
+|_ id (int)
+|_ brand (varchar)
+|_ licensePlate (varchar)
+|_ Mileage (int)
+|_ dateVehicleFirstRegistered (date)
+|_ freeMilleageAllowance (int)
+|_ reimbursedMilleage (int)
+|_ status (Operational / Maintenance Due / Out of Service)
+|_ documents_ids (list of ids) (list of int)
+|_ tasks_ids (list of tasks ids) (list of int)
+|_ fines_ids (list of fines ids) (list of int)
+
+Drivers 
+|_ id (int)
+|_ name (varchar) 
+|_ region (varchar)
+|_ phone (varchar)
+|_ experienceYears (int)
+|_ startingDate (date)
+|_ managerName (varchar)
+|_ managerPhone (varchar)
+|_ resume_id (document_id) (int)
+|_ contract_id (document_id) (int)
+
+
+Fines 
+|_ id (int)
+|_ status (Not Paid / Paid / Closed / Forwarded)
+|_ cost (float)
+|_ incidentAddress (varchar)
+|_ vehicle_id (int)
+|_ driver_id (int)
+|_ fineScan_id (document_id) (int)
+
+
+Tasks 
+|_ id (int)
+|_ status (Open / Closed)
+|_ dateOpened (date)
+|_ dateToBeDone (date)
+|_ contractType ( Fuel / Maintenance / Inspection / Delivery / Replacement / Contract Expiration / Repairs / Others)
+|_ contractInfo (varchar)
+|_ detailsType (varchar)
+|_ detailsInfo (varchar)
+|_ projectedCost (float)
+|_ realCost (float)
+
+Assignments
+|_ id (int)
+|_ driver_id (int)
+|_ vehicle_id (int)
+|_ details (varchar)
+|_ assignmentDate (date)
+|_ status (Open / Closed)

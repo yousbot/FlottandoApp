@@ -1,0 +1,18 @@
+
+#### Organisations
+
+## Create sample
+curl -X POST http://127.0.0.1:8000/organisation/create \
+-H "Content-Type: application/json" \
+-d '{
+  "name": "Org 3",
+  "representativeName": "Mr Matthew",
+  "phone": "+123456789",
+  "email": "contact@org3.com",
+  "address": "London",
+  "vehicles_ids": [],
+  "drivers_ids": [],
+  "suborganisations_ids": []
+}'
+
+
